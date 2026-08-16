@@ -13,9 +13,6 @@ permissions:
   contents: read
   packages: write
 
-env:
-  IMAGE_NAME: ghcr.io/${{ github.repository }}
-
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -53,6 +50,11 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Compute lowercase image name
+        # Docker/OCI registries require repository names to be all lowercase;
+        # GitHub usernames/repo names are not guaranteed to be, so normalize it.
+        run: echo "IMAGE_NAME=$(echo ghcr.io/${{ github.repository }} | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
 
       - name: Ensure a model artifact exists for the image build
         run: |

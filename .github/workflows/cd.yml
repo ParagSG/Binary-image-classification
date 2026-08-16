@@ -17,7 +17,6 @@ permissions:
   packages: read
 
 env:
-  IMAGE_NAME: ghcr.io/${{ github.repository }}
   IMAGE_TAG: ${{ github.event.workflow_run.head_sha }}
 
 jobs:
@@ -29,6 +28,10 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Compute lowercase image name
+        # Must match the same normalization CI used when pushing the image.
+        run: echo "IMAGE_NAME=$(echo ghcr.io/${{ github.repository }} | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
 
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v3
