@@ -99,3 +99,13 @@ file,true_label,predicted_label,latency_ms
 11164.jpg,cat,cat,2038.8
 801.jpg,dog,cat,2051.1
 2861.jpg,cat,cat,2033.2
+3546.jpg,cat,cat,2081.7
+10333.jpg,cat,cat,2058.7
+7421.jpg,cat,cat,2079.9
+10214.jpg,dog,dog,2072.9
+7382.jpg,cat,dog,2069.4
+6780.jpg,cat,cat,2066.7
+5629.jpg,cat,cat,2039.7
+2459.jpg,dog,dog,2070.8
+4762.jpg,cat,cat,2051.1
+3721.jpg,cat,cat,2047.0
