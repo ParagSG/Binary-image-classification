@@ -1,0 +1,21 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python -m src.data.preprocess --raw-dir data/raw --processed-dir 
+      data/processed
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: a0c95bb41445be055c4b2b8afe368fe0.dir
+      size: 848866410
+      nfiles: 24999
+    - path: src/data/preprocess.py
+      hash: md5
+      md5: e67e9ff5a1c633952452d6289663418e
+      size: 5616
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 47a645e3766b8aef370e47ff0c8134e8.dir
+      size: 363081066
+      nfiles: 24999
