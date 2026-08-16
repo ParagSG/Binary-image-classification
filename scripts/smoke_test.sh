@@ -29,6 +29,10 @@ fi
 echo "PASS: /health ok"
 cat /tmp/health_response.json
 
+echo "-- Checking /version --"
+curl -sf "$HOST/version"
+echo ""
+
 if [ ! -f "$SAMPLE_IMAGE" ]; then
   echo "Generating sample image for prediction smoke test..."
   python3 scripts/gen_sample_image.py --out "$SAMPLE_IMAGE"

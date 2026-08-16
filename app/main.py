@@ -45,7 +45,7 @@ REQUEST_LATENCY = Histogram(
 MODEL_PATH = Path(__import__("os").environ.get("MODEL_PATH", "models/model.pt"))
 ALLOWED_CONTENT_TYPES = {"image/jpeg", "image/png"}
 
-app = FastAPI(title="Cats vs Dogs Inference Service", version="1.0.0")
+app = FastAPI(title="Cats vs Dogs Inference Service", version="1.0.1")
 
 _model = None  # populated at startup; kept module-level, never re-loaded per-request
 
@@ -93,6 +93,14 @@ async def logging_middleware(request: Request, call_next):
 @app.get("/health", response_model=HealthResponse)
 def health() -> HealthResponse:
     return HealthResponse(status="ok", model_loaded=_model is not None)
+
+
+@app.get("/version")
+def version() -> dict:
+    """Small, visible endpoint for demonstrating the CI/CD pipeline: a code
+    change here should be observable in the live service after push -> CI ->
+    CD without any manual deployment step."""
+    return {"version": app.version}
 
 
 @app.post("/predict", response_model=PredictResponse)

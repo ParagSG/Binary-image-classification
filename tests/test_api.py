@@ -59,3 +59,9 @@ def test_metrics_endpoint_exposes_prometheus_format():
     resp = client.get("/metrics")
     assert resp.status_code == 200
     assert "inference_requests_total" in resp.text
+
+
+def test_version_endpoint_reports_app_version():
+    resp = client.get("/version")
+    assert resp.status_code == 200
+    assert resp.json() == {"version": app_main.app.version}
