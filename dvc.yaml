@@ -1,0 +1,22 @@
+# Reproducible DVC pipeline: raw data -> processed data -> trained model.
+# Run the whole thing with: dvc repro
+stages:
+  preprocess:
+    cmd: python -m src.data.preprocess --raw-dir data/raw --processed-dir data/processed
+    deps:
+      - data/raw
+      - src/data/preprocess.py
+    outs:
+      - data/processed
+
+  train:
+    cmd: python -m src.models.train --data-dir data/processed --epochs 10 --model-out models/model.pt
+    deps:
+      - data/processed
+      - src/models/train.py
+      - src/models/model.py
+    outs:
+      - models/model.pt
+    metrics:
+      - metrics.json:
+          cache: false

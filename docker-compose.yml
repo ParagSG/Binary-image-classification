@@ -1,0 +1,29 @@
+# Lightweight local alternative to the k8s/ manifests - handy for a quick
+# `docker compose up` sanity check without spinning up a cluster. The graded
+# M4 deployment target for this assignment is local Kubernetes (kind), see
+# k8s/deployment.yaml + k8s/service.yaml and .github/workflows/cd.yml.
+services:
+  inference:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ${IMAGE:-catsdogs-inference:local}
+    container_name: catsdogs-inference
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_PATH=/app/models/model.pt
+    # The model.pt baked into the image at build time (COPY models ./models
+    # in the Dockerfile) is used by default. Uncomment the volume below only
+    # if you want to swap in a newly-trained model.pt without rebuilding the
+    # image - note this would shadow the image's copy with an empty/host
+    # folder if models/model.pt doesn't exist on the host too.
+    # volumes:
+    #   - ./models:/app/models:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s

@@ -1,0 +1,6 @@
+{
+  "test_loss": 0.4761855336930677,
+  "test_accuracy": 0.7822257806244995,
+  "final_train_accuracy": 0.5263625331675216,
+  "final_val_accuracy": 0.4927043139791374
+}

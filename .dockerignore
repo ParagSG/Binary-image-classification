@@ -1,0 +1,16 @@
+.git
+.github
+data/raw
+data/processed
+mlruns
+mlartifacts
+artifacts
+tests
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.env
+kaggle.json
+*.md

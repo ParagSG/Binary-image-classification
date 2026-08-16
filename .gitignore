@@ -1,0 +1,41 @@
+# Data (tracked via DVC, not Git)
+/data/raw/*
+/data/processed/*
+!/data/raw/.gitkeep
+!/data/processed/.gitkeep
+
+# Model artifacts (tracked via DVC / MLflow, not Git)
+*.pt
+*.pkl
+*.h5
+mlruns/
+mlartifacts/
+
+# Secrets - never commit
+.env
+kaggle.json
+*.pem
+*.key
+credentials*
+secrets*
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Logs
+*.log
+logs/
+
+# Downloaded dataset archives / stray local test images - never commit
+*.zip
+/sample.jpg

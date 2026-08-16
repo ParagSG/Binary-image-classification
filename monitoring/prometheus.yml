@@ -1,0 +1,12 @@
+# Example Prometheus scrape config for the inference service's /metrics
+# endpoint (prometheus_client-based counters/histograms defined in app/main.py).
+# Run alongside docker-compose (e.g. add a "prometheus" service using the
+# official prom/prometheus image and mount this file) to visualize
+# inference_requests_total and inference_request_latency_seconds over time.
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: "catsdogs-inference"
+    static_configs:
+      - targets: ["inference:8000"]
