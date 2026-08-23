@@ -116,7 +116,7 @@ itself (both via `mlflow.pytorch.log_model` and as a plain `model.pt`).
 ```bash
 uvicorn app.main:app --reload              # run locally
 curl http://localhost:8000/health
-curl -X POST http://localhost:8000/predict -F "file=@some_pet_photo.jpg"
+curl -X POST http://localhost:8000/predict -F "file=@data/processed/test/cat/100.jpg"
 
 docker build -t catsdogs-inference:local .
 docker run -p 8000:8000 catsdogs-inference:local
@@ -131,10 +131,10 @@ wheel to keep the image small and runs as a non-root user.
 
 ## M3 — CI Pipeline
 
-`pytest` covers a data pre-processing function (`resize_image`/`preprocess_image` in
-`tests/test_preprocess.py`, 8 tests) and model utility/inference functions (`load_model`,
-`preprocess_image_bytes`, `predict` in `tests/test_model_utils.py`, 7 tests), plus
-end-to-end API tests in `tests/test_api.py` (6 tests) - 21 total.
+`pytest` covers data pre-processing functions (`resize_image`/`preprocess_image`/
+`split_and_save` in `tests/test_preprocess.py`, 9 tests) and model utility/inference
+functions (`load_model`, `preprocess_image_bytes`, `predict` in `tests/test_model_utils.py`,
+7 tests), plus end-to-end API tests in `tests/test_api.py` (6 tests) - 22 total.
 
 ```bash
 pytest -v
@@ -217,8 +217,8 @@ training run — see `.gitignore`.
       submission zip
 - [x] CI and CD both verified passing end-to-end on GitHub Actions (build/test/push, then
       kind deploy + smoke test)
-- [ ] < 5 min screen recording: code change → CI (test/build/push) → CD (pull/deploy) →
+- [ ] Screen recording: code change → CI (test/build/push) → CD (pull/deploy) →
       smoke test → live `/predict` call - to be uploaded to the
       [Google Drive folder](https://drive.google.com/drive/folders/1Au4i4ZrXH2tPSDreHzxLquBDx5sS-34Z)
       linked at the top of this README
-- [ ] Final zip assembled for submission (source + configs + `models/model.pt`)
+- [x] Final zip assembled for submission (source + configs + `models/model.pt`)
