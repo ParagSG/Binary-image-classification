@@ -45,7 +45,7 @@ REQUEST_LATENCY = Histogram(
 MODEL_PATH = Path(__import__("os").environ.get("MODEL_PATH", "models/model.pt"))
 ALLOWED_CONTENT_TYPES = {"image/jpeg", "image/png"}
 
-app = FastAPI(title="Cats vs Dogs Inference Service", version="1.0.1")
+app = FastAPI(title="Cats vs Dogs Inference Service", version="1.0.2")
 
 _model = None  # populated at startup; kept module-level, never re-loaded per-request
 
