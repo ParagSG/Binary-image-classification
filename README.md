@@ -217,8 +217,8 @@ training run — see `.gitignore`.
       submission zip
 - [x] CI and CD both verified passing end-to-end on GitHub Actions (build/test/push, then
       kind deploy + smoke test)
-- [ ] Screen recording: code change → CI (test/build/push) → CD (pull/deploy) →
-      smoke test → live `/predict` call - to be uploaded to the
+- [x] Screen recording: code change → CI (test/build/push) → CD (pull/deploy) →
+      smoke test → live `/predict` call - uploaded to the
       [Google Drive folder](https://drive.google.com/drive/folders/1Au4i4ZrXH2tPSDreHzxLquBDx5sS-34Z)
       linked at the top of this README
 - [x] Final zip assembled for submission (source + configs + `models/model.pt`)
